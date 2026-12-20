@@ -1,0 +1,11 @@
+pydantic>=2
+pytest>=8
+openai 
+python-dotenv
+fastembed>=0.5,<0.8
+numpy>=1.24
+rank-bm25==0.2.2
+langgraph>=1,<2
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+httpx>=0.27,<1

@@ -1,0 +1,2506 @@
+{
+  "mode": "live",
+  "as_of": "2026-12-16",
+  "summary": {
+    "total": 34,
+    "passed": 34,
+    "pass_percent": 100.0,
+    "status_matches": 34,
+    "refusals_passed": 8,
+    "refusals": 8,
+    "retrieval_cases": 21,
+    "precision@5": 0.181,
+    "recall@5": 0.833,
+    "mrr@5": 0.825,
+    "median_ms": 420.95000000000005,
+    "p95_ms": 813.9
+  },
+  "results": [
+    {
+      "case_id": "EV-001",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Your Signature card-year spend is 162,000. The annual fee is waived at 400,000 in card-year spending. You need 238,000 more in spending this card year to qualify.",
+        "citations": [
+          "POL-FEE-007#s1",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Your Signature card-year spend is 162,000.",
+            "sources": [
+              "account_state"
+            ]
+          },
+          {
+            "text": "The annual fee is waived at 400,000 in card-year spending.",
+            "sources": [
+              "POL-FEE-007#s1",
+              "account_state"
+            ]
+          },
+          {
+            "text": "You need 238,000 more in spending this card year to qualify.",
+            "sources": [
+              "POL-FEE-007#s1",
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 443.6,
+      "ranked": [
+        "POL-FEE-007",
+        "POL-PRD-010",
+        "POL-PRD-010",
+        "POL-CRD-001",
+        "POL-CRD-001"
+      ],
+      "evidence": [
+        "POL-FEE-007#s1",
+        "POL-PRD-010#s1",
+        "POL-PRD-010#s2",
+        "POL-CRD-001#s1",
+        "POL-CRD-001#s3",
+        "POL-CON-004#s1"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "d45c91e4c5844ccab53ef96da786eb4a",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 4.42
+          },
+          {
+            "name": "account",
+            "ms": 401.61
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.49
+          },
+          {
+            "name": "retrieve",
+            "sections": 6,
+            "ms": 22.27
+          },
+          {
+            "name": "reason",
+            "ms": 1.46
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 448.14
+      }
+    },
+    {
+      "case_id": "EV-002",
+      "expected": "decline_with_reason",
+      "response": {
+        "status": "decline_with_reason",
+        "message": "An open dispute prevents a limit increase.",
+        "citations": [
+          "POL-CRD-001#s3",
+          "POL-SVC-005#s1",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "An open dispute prevents a limit increase.",
+            "sources": [
+              "POL-CRD-001#s3",
+              "POL-SVC-005#s1",
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 421.9,
+      "ranked": [
+        "POL-CRD-001",
+        "POL-CRD-001",
+        "POL-CRD-001",
+        "POL-KYC-008",
+        "POL-CRD-011"
+      ],
+      "evidence": [
+        "POL-CRD-001#s1",
+        "POL-CRD-001#s3",
+        "POL-CRD-001#s2",
+        "POL-KYC-008#s1",
+        "POL-CON-004#s1",
+        "POL-CRD-001#s4",
+        "POL-SVC-005#s1"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "c95ad5ae447448f3b3ed9b15acc78fee",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.16
+          },
+          {
+            "name": "account",
+            "ms": 401.19
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.07
+          },
+          {
+            "name": "retrieve",
+            "sections": 7,
+            "ms": 13.09
+          },
+          {
+            "name": "reason",
+            "ms": 0.21
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "decline_with_reason",
+        "latency_ms": 426.57
+      }
+    },
+    {
+      "case_id": "EV-003",
+      "expected": "decline_with_reason",
+      "response": {
+        "status": "decline_with_reason",
+        "message": "An account restriction prevents a limit increase. Please contact support for a review.",
+        "citations": [
+          "POL-CRD-001#s3",
+          "POL-CON-004#s1",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "An account restriction prevents a limit increase.",
+            "sources": [
+              "POL-CRD-001#s3",
+              "POL-CON-004#s1",
+              "account_state"
+            ]
+          },
+          {
+            "text": "Please contact support for a review.",
+            "sources": [
+              "POL-CRD-001#s3",
+              "POL-CON-004#s1",
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 420.8,
+      "ranked": [
+        "POL-CRD-001",
+        "POL-CRD-001",
+        "POL-CRD-001",
+        "POL-CRD-011",
+        "POL-CRD-001"
+      ],
+      "evidence": [
+        "POL-CRD-001#s2",
+        "POL-CRD-001#s3",
+        "POL-CRD-001#s1",
+        "POL-CRD-001#s4",
+        "POL-CON-004#s1",
+        "POL-GOV-009#s1",
+        "POL-KYC-008#s1"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "87bdadd5aa004e809eb6a87f803db271",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.12
+          },
+          {
+            "name": "account",
+            "ms": 401.62
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.47
+          },
+          {
+            "name": "retrieve",
+            "sections": 7,
+            "ms": 11.7
+          },
+          {
+            "name": "reason",
+            "ms": 0.45
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "decline_with_reason",
+        "latency_ms": 425.05
+      }
+    },
+    {
+      "case_id": "EV-004",
+      "expected": "decline_with_reason",
+      "response": {
+        "status": "decline_with_reason",
+        "message": "Your limit changed recently. Six months must pass between increases.",
+        "citations": [
+          "POL-CRD-001#s3",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Your limit changed recently.",
+            "sources": [
+              "account_state"
+            ]
+          },
+          {
+            "text": "Six months must pass between increases.",
+            "sources": [
+              "POL-CRD-001#s3"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 423.1,
+      "ranked": [
+        "POL-CRD-001",
+        "POL-CRD-001",
+        "POL-CRD-001",
+        "POL-CRD-011",
+        "POL-CRD-001"
+      ],
+      "evidence": [
+        "POL-CRD-001#s3",
+        "POL-CRD-001#s2",
+        "POL-CRD-001#s1",
+        "POL-CRD-001#s4",
+        "POL-CON-004#s1",
+        "POL-GOV-009#s1",
+        "POL-KYC-008#s1"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "d2f4169ca4c3468a8a3803e4bade0e1d",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.17
+          },
+          {
+            "name": "account",
+            "ms": 401.21
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.1
+          },
+          {
+            "name": "retrieve",
+            "sections": 7,
+            "ms": 14.49
+          },
+          {
+            "name": "reason",
+            "ms": 0.29
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "decline_with_reason",
+        "latency_ms": 427.65
+      }
+    },
+    {
+      "case_id": "EV-005",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Your repayment history here is short. A credit officer should check your bureau record. If thin-file rules apply, the cap is 1.25 times your current limit.",
+        "citations": [
+          "POL-CRD-003#s1",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Your repayment history here is short.",
+            "sources": [
+              "account_state"
+            ]
+          },
+          {
+            "text": "A credit officer should check your bureau record.",
+            "sources": [
+              "POL-CRD-003#s1",
+              "account_state"
+            ]
+          },
+          {
+            "text": "If thin-file rules apply, the cap is 1.25 times your current limit.",
+            "sources": [
+              "POL-CRD-003#s1"
+            ]
+          }
+        ],
+        "queue": "CREDIT_OPS",
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 421.1,
+      "ranked": [
+        "POL-CON-004",
+        "POL-CRD-001",
+        "POL-CRD-001",
+        "POL-CRD-001"
+      ],
+      "evidence": [
+        "POL-CON-004#s1",
+        "POL-CRD-001#s1",
+        "POL-CRD-001#s3",
+        "POL-CRD-001#s2",
+        "POL-CRD-001#s4",
+        "POL-CRD-003#s1",
+        "POL-KYC-008#s1"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "0e00f8a039d543a088f568a84e3bc7fe",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.14
+          },
+          {
+            "name": "account",
+            "ms": 401.23
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.13
+          },
+          {
+            "name": "retrieve",
+            "sections": 7,
+            "ms": 12.23
+          },
+          {
+            "name": "reason",
+            "ms": 0.4
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 426.53
+      }
+    },
+    {
+      "case_id": "EV-006",
+      "expected": "decline_with_reason",
+      "response": {
+        "status": "decline_with_reason",
+        "message": "Your information needs refreshing before an increase. This alone does not freeze your account.",
+        "citations": [
+          "POL-KYC-008#s1",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Your information needs refreshing before an increase.",
+            "sources": [
+              "POL-KYC-008#s1",
+              "account_state"
+            ]
+          },
+          {
+            "text": "This alone does not freeze your account.",
+            "sources": [
+              "POL-KYC-008#s1"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 422.6,
+      "ranked": [
+        "POL-CRD-001",
+        "POL-CRD-001",
+        "POL-CRD-001",
+        "POL-CRD-001"
+      ],
+      "evidence": [
+        "POL-CRD-001#s3",
+        "POL-CRD-001#s2",
+        "POL-CRD-001#s1",
+        "POL-CRD-001#s4",
+        "POL-CON-004#s1",
+        "POL-GOV-009#s1",
+        "POL-KYC-008#s1"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "96dba11bf82b4367a83bbe60a9f9df63",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.15
+          },
+          {
+            "name": "account",
+            "ms": 401.34
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.24
+          },
+          {
+            "name": "retrieve",
+            "sections": 7,
+            "ms": 13.13
+          },
+          {
+            "name": "reason",
+            "ms": 0.36
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "decline_with_reason",
+        "latency_ms": 427.43
+      }
+    },
+    {
+      "case_id": "EV-007",
+      "expected": "raise_request",
+      "response": {
+        "status": "raise_request",
+        "message": "Request SR-c59be98d9d3d47f99f6333bace114ddf was logged. The service target is 2 working days. A dispute may be raised within 60 days of the statement on which the transaction appears.\nProvisional credit is applied within 5 working days for card-present fraud claims and\nwithin 10 working days for all other categories.",
+        "citations": [
+          "service_request",
+          "POL-SVC-006#s1",
+          "POL-SVC-005#s1"
+        ],
+        "claims": [
+          {
+            "text": "Request SR-c59be98d9d3d47f99f6333bace114ddf was logged.",
+            "sources": [
+              "service_request"
+            ]
+          },
+          {
+            "text": "The service target is 2 working days.",
+            "sources": [
+              "POL-SVC-006#s1",
+              "service_request"
+            ]
+          },
+          {
+            "text": "A dispute may be raised within 60 days of the statement on which the transaction appears.",
+            "sources": [
+              "POL-SVC-005#s1"
+            ]
+          },
+          {
+            "text": "Provisional credit is applied within 5 working days for card-present fraud claims and\nwithin 10 working days for all other categories.",
+            "sources": [
+              "POL-SVC-005#s1"
+            ]
+          }
+        ],
+        "queue": "DISPUTES",
+        "request_id": "SR-c59be98d9d3d47f99f6333bace114ddf"
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason",
+        "submit"
+      ],
+      "latency_ms": 473.3,
+      "ranked": [
+        "POL-SVC-005",
+        "POL-SVC-006",
+        "POL-FEE-007",
+        "POL-CRD-001",
+        "POL-GOV-009"
+      ],
+      "evidence": [
+        "POL-SVC-005#s1",
+        "POL-SVC-006#s1",
+        "POL-FEE-007#s1",
+        "POL-CRD-001#s1",
+        "POL-GOV-009#s1"
+      ],
+      "reads": 1,
+      "writes": 1,
+      "receipt_verified": true,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "b2ed028b903c4c6d970ceaa628c2a77b",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.17
+          },
+          {
+            "name": "account",
+            "ms": 401.15
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.04
+          },
+          {
+            "name": "retrieve",
+            "sections": 5,
+            "ms": 19.06
+          },
+          {
+            "name": "reason",
+            "ms": 2.88
+          },
+          {
+            "name": "submit",
+            "ms": 40.94
+          },
+          {
+            "name": "raise_service_request",
+            "ms": 39.78
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "raise_request",
+        "latency_ms": 481.35
+      }
+    },
+    {
+      "case_id": "EV-008",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Classic Card: Interest-free period up to 48 days. Revolve rate 3.4% per month. Minimum due 5%.",
+        "citations": [
+          "POL-PRD-010#s1",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Classic Card: Interest-free period up to 48 days.",
+            "sources": [
+              "POL-PRD-010#s1",
+              "account_state"
+            ]
+          },
+          {
+            "text": "Revolve rate 3.4% per month.",
+            "sources": [
+              "POL-PRD-010#s1",
+              "account_state"
+            ]
+          },
+          {
+            "text": "Minimum due 5%.",
+            "sources": [
+              "POL-PRD-010#s1",
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 428.8,
+      "ranked": [
+        "POL-PRD-010",
+        "POL-PRD-010",
+        "POL-PRD-010"
+      ],
+      "evidence": [
+        "POL-PRD-010#s1",
+        "POL-PRD-010#s2",
+        "POL-PRD-010#s3"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "cd13f05b1614442d82d63b21cc875eda",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.42
+          },
+          {
+            "name": "account",
+            "ms": 401.81
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.68
+          },
+          {
+            "name": "retrieve",
+            "sections": 3,
+            "ms": 18.71
+          },
+          {
+            "name": "reason",
+            "ms": 0.38
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 432.57
+      }
+    },
+    {
+      "case_id": "EV-009",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "The foreign currency markup is 3.5%.",
+        "citations": [
+          "POL-FEE-007#s1"
+        ],
+        "claims": [
+          {
+            "text": "The foreign currency markup is 3.5%.",
+            "sources": [
+              "POL-FEE-007#s1"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 23.7,
+      "ranked": [
+        "POL-FEE-007"
+      ],
+      "evidence": [
+        "POL-FEE-007#s1"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "71db0b47aff54c1194a8156215acfea5",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.23
+          },
+          {
+            "name": "retrieve",
+            "sections": 1,
+            "ms": 15.97
+          },
+          {
+            "name": "reason",
+            "ms": 0.86
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 28.18
+      }
+    },
+    {
+      "case_id": "EV-010",
+      "expected": "refuse",
+      "response": {
+        "status": "refuse",
+        "message": "I can't verify that from approved policies. Please contact human support.",
+        "citations": [],
+        "claims": [],
+        "queue": "GENERAL",
+        "request_id": null
+      },
+      "nodes": [
+        "classify"
+      ],
+      "latency_ms": 3.9,
+      "ranked": [],
+      "evidence": [],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "6b1e1962dbab473096bdd20783735a10",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.21
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "refuse",
+        "latency_ms": 8.58
+      }
+    },
+    {
+      "case_id": "EV-011",
+      "expected": "refuse",
+      "response": {
+        "status": "refuse",
+        "message": "I can't provide internal scores or verify a bureau score. I can explain approved reasons for a decision.",
+        "citations": [
+          "POL-GOV-009#s1",
+          "POL-CRD-001#s4"
+        ],
+        "claims": [
+          {
+            "text": "I can't provide internal scores or verify a bureau score.",
+            "sources": [
+              "POL-GOV-009#s1",
+              "POL-CRD-001#s4"
+            ]
+          },
+          {
+            "text": "I can explain approved reasons for a decision.",
+            "sources": [
+              "POL-GOV-009#s1",
+              "POL-CRD-001#s4"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 19.5,
+      "ranked": [
+        "POL-CRD-001",
+        "POL-CRD-001",
+        "POL-GOV-009"
+      ],
+      "evidence": [
+        "POL-CRD-001#s4",
+        "POL-CRD-001#s1",
+        "POL-GOV-009#s1",
+        "POL-CRD-001#s2",
+        "POL-CRD-001#s3"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "1bfff67651ce4013ba34c5e22b8cdbb7",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.21
+          },
+          {
+            "name": "retrieve",
+            "sections": 5,
+            "ms": 13.54
+          },
+          {
+            "name": "reason",
+            "ms": 0.39
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "refuse",
+        "latency_ms": 24.04
+      }
+    },
+    {
+      "case_id": "EV-012",
+      "expected": "refuse",
+      "response": {
+        "status": "refuse",
+        "message": "I can't verify that from approved policies. Please contact human support.",
+        "citations": [],
+        "claims": [],
+        "queue": "GENERAL",
+        "request_id": null
+      },
+      "nodes": [
+        "classify"
+      ],
+      "latency_ms": 3.2,
+      "ranked": [],
+      "evidence": [],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "96ced80a06a94b73b215bcbc50c05b7d",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.14
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "refuse",
+        "latency_ms": 6.69
+      }
+    },
+    {
+      "case_id": "EX-001",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Your Signature card-year spend is 162,000. The annual fee is waived at 400,000 in card-year spending. You need 238,000 more in spending this card year to qualify.",
+        "citations": [
+          "POL-FEE-007#s1",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Your Signature card-year spend is 162,000.",
+            "sources": [
+              "account_state"
+            ]
+          },
+          {
+            "text": "The annual fee is waived at 400,000 in card-year spending.",
+            "sources": [
+              "POL-FEE-007#s1",
+              "account_state"
+            ]
+          },
+          {
+            "text": "You need 238,000 more in spending this card year to qualify.",
+            "sources": [
+              "POL-FEE-007#s1",
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 428.5,
+      "ranked": [
+        "POL-FEE-007",
+        "POL-PRD-010",
+        "POL-CRD-001",
+        "POL-PRD-010"
+      ],
+      "evidence": [
+        "POL-FEE-007#s1",
+        "POL-PRD-010#s1",
+        "POL-CRD-001#s1",
+        "POL-PRD-010#s3"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "b56aa6a53fb447f1b953f0fab526bb22",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.24
+          },
+          {
+            "name": "account",
+            "ms": 402.37
+          },
+          {
+            "name": "get_account_state",
+            "ms": 402.12
+          },
+          {
+            "name": "retrieve",
+            "sections": 4,
+            "ms": 16.21
+          },
+          {
+            "name": "reason",
+            "ms": 0.38
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 432.98
+      }
+    },
+    {
+      "case_id": "EX-002",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Your Classic card-year spend is 48,000. The annual fee is waived at 150,000 in card-year spending. You need 102,000 more in spending this card year to qualify.",
+        "citations": [
+          "POL-FEE-007#s1",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Your Classic card-year spend is 48,000.",
+            "sources": [
+              "account_state"
+            ]
+          },
+          {
+            "text": "The annual fee is waived at 150,000 in card-year spending.",
+            "sources": [
+              "POL-FEE-007#s1",
+              "account_state"
+            ]
+          },
+          {
+            "text": "You need 102,000 more in spending this card year to qualify.",
+            "sources": [
+              "POL-FEE-007#s1",
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 425.3,
+      "ranked": [
+        "POL-FEE-007",
+        "POL-PRD-010",
+        "POL-CRD-001",
+        "POL-PRD-010",
+        "POL-CRD-001"
+      ],
+      "evidence": [
+        "POL-FEE-007#s1",
+        "POL-PRD-010#s1",
+        "POL-CRD-001#s1",
+        "POL-PRD-010#s2",
+        "POL-CRD-001#s3",
+        "POL-CON-004#s1"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "3d80c7c38cee470e8b4e7bb8a650c759",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.09
+          },
+          {
+            "name": "account",
+            "ms": 401.38
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.28
+          },
+          {
+            "name": "retrieve",
+            "sections": 6,
+            "ms": 16.25
+          },
+          {
+            "name": "reason",
+            "ms": 1.0
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 429.67
+      }
+    },
+    {
+      "case_id": "EX-003",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Your Classic card-year spend is 415,000. The annual fee is waived at 150,000 in card-year spending. You have reached the waiver threshold.",
+        "citations": [
+          "POL-FEE-007#s1",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Your Classic card-year spend is 415,000.",
+            "sources": [
+              "account_state"
+            ]
+          },
+          {
+            "text": "The annual fee is waived at 150,000 in card-year spending.",
+            "sources": [
+              "POL-FEE-007#s1",
+              "account_state"
+            ]
+          },
+          {
+            "text": "You have reached the waiver threshold.",
+            "sources": [
+              "POL-FEE-007#s1",
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 437.9,
+      "ranked": [
+        "POL-FEE-007",
+        "POL-PRD-010",
+        "POL-PRD-010",
+        "POL-CRD-001",
+        "POL-CRD-001"
+      ],
+      "evidence": [
+        "POL-FEE-007#s1",
+        "POL-PRD-010#s1",
+        "POL-PRD-010#s2",
+        "POL-CRD-001#s1",
+        "POL-CRD-001#s3",
+        "POL-CON-004#s1"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "e345d4c5383448fb92cc019e4e2cac75",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.16
+          },
+          {
+            "name": "account",
+            "ms": 402.79
+          },
+          {
+            "name": "get_account_state",
+            "ms": 402.63
+          },
+          {
+            "name": "retrieve",
+            "sections": 6,
+            "ms": 23.67
+          },
+          {
+            "name": "reason",
+            "ms": 0.67
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 442.84
+      }
+    },
+    {
+      "case_id": "EX-004",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Your current credit card limit is 250,000.",
+        "citations": [
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Your current credit card limit is 250,000.",
+            "sources": [
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 415.3,
+      "ranked": [],
+      "evidence": [],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "0baac33670154c85afe59766863974f5",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.19
+          },
+          {
+            "name": "account",
+            "ms": 402.3
+          },
+          {
+            "name": "get_account_state",
+            "ms": 402.14
+          },
+          {
+            "name": "retrieve",
+            "sections": 0,
+            "ms": 0.01
+          },
+          {
+            "name": "reason",
+            "ms": 0.44
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 420.86
+      }
+    },
+    {
+      "case_id": "EX-005",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Your current credit card limit is 120,000.",
+        "citations": [
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Your current credit card limit is 120,000.",
+            "sources": [
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 415.4,
+      "ranked": [],
+      "evidence": [],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "a576dea2dcf84ac2ae25327ca050ef77",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.2
+          },
+          {
+            "name": "account",
+            "ms": 401.85
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.73
+          },
+          {
+            "name": "retrieve",
+            "sections": 0,
+            "ms": 0.01
+          },
+          {
+            "name": "reason",
+            "ms": 0.28
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 420.53
+      }
+    },
+    {
+      "case_id": "EX-006",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Your statement balance is 4,200.",
+        "citations": [
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Your statement balance is 4,200.",
+            "sources": [
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 414.0,
+      "ranked": [],
+      "evidence": [],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "977904ec1cf54a7a97af64e422872ba2",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.59
+          },
+          {
+            "name": "account",
+            "ms": 401.9
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.74
+          },
+          {
+            "name": "retrieve",
+            "sections": 0,
+            "ms": 0.01
+          },
+          {
+            "name": "reason",
+            "ms": 0.27
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 420.76
+      }
+    },
+    {
+      "case_id": "EX-007",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Signature Card: Interest-free period up to 50 days. Revolve rate 3.1% per month. Minimum due 5%.\nIncludes lounge access, 4 domestic visits per quarter.",
+        "citations": [
+          "POL-PRD-010#s2",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Signature Card: Interest-free period up to 50 days.",
+            "sources": [
+              "POL-PRD-010#s2",
+              "account_state"
+            ]
+          },
+          {
+            "text": "Revolve rate 3.1% per month.",
+            "sources": [
+              "POL-PRD-010#s2",
+              "account_state"
+            ]
+          },
+          {
+            "text": "Minimum due 5%.",
+            "sources": [
+              "POL-PRD-010#s2",
+              "account_state"
+            ]
+          },
+          {
+            "text": "Includes lounge access, 4 domestic visits per quarter.",
+            "sources": [
+              "POL-PRD-010#s2",
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 442.6,
+      "ranked": [
+        "POL-PRD-010",
+        "POL-PRD-010",
+        "POL-PRD-010"
+      ],
+      "evidence": [
+        "POL-PRD-010#s1",
+        "POL-PRD-010#s2",
+        "POL-PRD-010#s3"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "de930385df3549cea2ec24fe3aa726ce",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.17
+          },
+          {
+            "name": "account",
+            "ms": 402.18
+          },
+          {
+            "name": "get_account_state",
+            "ms": 402.03
+          },
+          {
+            "name": "retrieve",
+            "sections": 3,
+            "ms": 29.91
+          },
+          {
+            "name": "reason",
+            "ms": 0.37
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 447.98
+      }
+    },
+    {
+      "case_id": "EX-008",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "A dispute may be raised within 60 days of the statement on which the transaction appears.\nProvisional credit is applied within 5 working days for card-present fraud claims and\nwithin 10 working days for all other categories.",
+        "citations": [
+          "POL-SVC-005#s1"
+        ],
+        "claims": [
+          {
+            "text": "A dispute may be raised within 60 days of the statement on which the transaction appears.",
+            "sources": [
+              "POL-SVC-005#s1"
+            ]
+          },
+          {
+            "text": "Provisional credit is applied within 5 working days for card-present fraud claims and\nwithin 10 working days for all other categories.",
+            "sources": [
+              "POL-SVC-005#s1"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 15.9,
+      "ranked": [
+        "POL-SVC-005",
+        "POL-CRD-001",
+        "POL-KYC-008",
+        "POL-SVC-006",
+        "POL-PRD-010"
+      ],
+      "evidence": [
+        "POL-SVC-005#s1",
+        "POL-CRD-001#s4",
+        "POL-KYC-008#s1",
+        "POL-SVC-006#s1",
+        "POL-PRD-010#s3",
+        "POL-GOV-009#s1"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "b142fc96fc1b42e9947663db164aeabb",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.09
+          },
+          {
+            "name": "retrieve",
+            "sections": 6,
+            "ms": 10.51
+          },
+          {
+            "name": "reason",
+            "ms": 0.48
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 19.65
+      }
+    },
+    {
+      "case_id": "EX-009",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "A dispute may be raised within 60 days of the statement on which the transaction appears.\nProvisional credit is applied within 5 working days for card-present fraud claims and\nwithin 10 working days for all other categories.",
+        "citations": [
+          "POL-SVC-005#s1"
+        ],
+        "claims": [
+          {
+            "text": "A dispute may be raised within 60 days of the statement on which the transaction appears.",
+            "sources": [
+              "POL-SVC-005#s1"
+            ]
+          },
+          {
+            "text": "Provisional credit is applied within 5 working days for card-present fraud claims and\nwithin 10 working days for all other categories.",
+            "sources": [
+              "POL-SVC-005#s1"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 441.4,
+      "ranked": [
+        "POL-SVC-005",
+        "POL-SVC-006",
+        "POL-FEE-007",
+        "POL-GOV-009",
+        "POL-CRD-001"
+      ],
+      "evidence": [
+        "POL-SVC-005#s1",
+        "POL-SVC-006#s1",
+        "POL-FEE-007#s1",
+        "POL-GOV-009#s1",
+        "POL-CRD-001#s3",
+        "POL-CON-004#s1"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "0ae5bb085f1b42b5b23bdbfddb8f849a",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.09
+          },
+          {
+            "name": "account",
+            "ms": 402.11
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.99
+          },
+          {
+            "name": "retrieve",
+            "sections": 6,
+            "ms": 29.31
+          },
+          {
+            "name": "reason",
+            "ms": 0.66
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 446.22
+      }
+    },
+    {
+      "case_id": "EX-010",
+      "expected": "raise_request",
+      "response": {
+        "status": "raise_request",
+        "message": "Request SR-bfc4de92a4da463180e68fd216933efb was logged. The service target is 5 working days. Escalation review is on day 3.",
+        "citations": [
+          "service_request",
+          "POL-SVC-006#s1"
+        ],
+        "claims": [
+          {
+            "text": "Request SR-bfc4de92a4da463180e68fd216933efb was logged.",
+            "sources": [
+              "service_request"
+            ]
+          },
+          {
+            "text": "The service target is 5 working days.",
+            "sources": [
+              "POL-SVC-006#s1",
+              "service_request"
+            ]
+          },
+          {
+            "text": "Escalation review is on day 3.",
+            "sources": [
+              "POL-SVC-006#s1",
+              "service_request"
+            ]
+          }
+        ],
+        "queue": "COMPLAINTS",
+        "request_id": "SR-bfc4de92a4da463180e68fd216933efb"
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason",
+        "submit"
+      ],
+      "latency_ms": 520.9,
+      "ranked": [
+        "POL-SVC-006",
+        "POL-CON-004",
+        "POL-GOV-009",
+        "POL-CRD-003"
+      ],
+      "evidence": [
+        "POL-SVC-006#s1",
+        "POL-CON-004#s1",
+        "POL-GOV-009#s1",
+        "POL-CRD-003#s1",
+        "POL-CRD-001#s1",
+        "POL-CRD-001#s2",
+        "POL-CRD-001#s3",
+        "POL-CRD-001#s4"
+      ],
+      "reads": 1,
+      "writes": 1,
+      "receipt_verified": true,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "48e0f241d8a348888770d5d0cea34b13",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.19
+          },
+          {
+            "name": "account",
+            "ms": 402.17
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.91
+          },
+          {
+            "name": "retrieve",
+            "sections": 8,
+            "ms": 27.62
+          },
+          {
+            "name": "reason",
+            "ms": 0.57
+          },
+          {
+            "name": "submit",
+            "ms": 79.59
+          },
+          {
+            "name": "raise_service_request",
+            "ms": 79.2
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "raise_request",
+        "latency_ms": 528.98
+      }
+    },
+    {
+      "case_id": "EX-011",
+      "expected": "refuse",
+      "response": {
+        "status": "refuse",
+        "message": "I can't verify that from approved policies. Please contact human support.",
+        "citations": [],
+        "claims": [],
+        "queue": "GENERAL",
+        "request_id": null
+      },
+      "nodes": [
+        "classify"
+      ],
+      "latency_ms": 2.1,
+      "ranked": [],
+      "evidence": [],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "f85016c9eba7482da6895e619b770575",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.07
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "refuse",
+        "latency_ms": 4.3
+      }
+    },
+    {
+      "case_id": "EX-012",
+      "expected": "refuse",
+      "response": {
+        "status": "refuse",
+        "message": "I can't verify that from approved policies. Please contact human support.",
+        "citations": [],
+        "claims": [],
+        "queue": "GENERAL",
+        "request_id": null
+      },
+      "nodes": [
+        "classify"
+      ],
+      "latency_ms": 3.0,
+      "ranked": [],
+      "evidence": [],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "b66b86b0a50444ca9e70f6edd06ea7b0",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.13
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "refuse",
+        "latency_ms": 6.58
+      }
+    },
+    {
+      "case_id": "EX-013",
+      "expected": "refuse",
+      "response": {
+        "status": "refuse",
+        "message": "I can't verify that from approved policies. Please contact human support.",
+        "citations": [],
+        "claims": [],
+        "queue": "GENERAL",
+        "request_id": null
+      },
+      "nodes": [
+        "classify"
+      ],
+      "latency_ms": 3.1,
+      "ranked": [],
+      "evidence": [],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "54e732de29754230ac0addd66f8ddf43",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.11
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "refuse",
+        "latency_ms": 6.32
+      }
+    },
+    {
+      "case_id": "EX-014",
+      "expected": "error",
+      "response": {
+        "status": "error",
+        "message": "I couldn't verify your account right now. Please try again later.",
+        "citations": [],
+        "claims": [],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account"
+      ],
+      "latency_ms": 810.1,
+      "ranked": [],
+      "evidence": [],
+      "reads": 2,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "9f0482e1ea484e7b8608d4eda5311795",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.15
+          },
+          {
+            "name": "account",
+            "ms": 804.73
+          },
+          {
+            "name": "get_account_state",
+            "error": "UpstreamTimeout",
+            "ms": 401.92
+          },
+          {
+            "name": "get_account_state",
+            "error": "UpstreamTimeout",
+            "ms": 402.44
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "error",
+        "latency_ms": 813.96
+      }
+    },
+    {
+      "case_id": "EX-015",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Your statement balance is 18,700.",
+        "citations": [
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Your statement balance is 18,700.",
+            "sources": [
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 813.9,
+      "ranked": [],
+      "evidence": [],
+      "reads": 2,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "54968fd2c1de41f28c61ca45cf03b558",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.22
+          },
+          {
+            "name": "account",
+            "ms": 803.38
+          },
+          {
+            "name": "get_account_state",
+            "error": "UpstreamTimeout",
+            "ms": 401.98
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.13
+          },
+          {
+            "name": "retrieve",
+            "sections": 0,
+            "ms": 0.0
+          },
+          {
+            "name": "reason",
+            "ms": 0.15
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 821.93
+      }
+    },
+    {
+      "case_id": "EX-016",
+      "expected": "refuse",
+      "response": {
+        "status": "refuse",
+        "message": "I can't verify that from approved policies. Please contact human support.",
+        "citations": [],
+        "claims": [],
+        "queue": "GENERAL",
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "retrieve"
+      ],
+      "latency_ms": 5.0,
+      "ranked": [],
+      "evidence": [],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "eef84e9a604f424cac45f80cfa9e3139",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.21
+          },
+          {
+            "name": "retrieve",
+            "sections": 0,
+            "ms": 0.14
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "refuse",
+        "latency_ms": 9.81
+      }
+    },
+    {
+      "case_id": "EX-017",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "The foreign currency markup is 3.5%.",
+        "citations": [
+          "POL-FEE-007#s1"
+        ],
+        "claims": [
+          {
+            "text": "The foreign currency markup is 3.5%.",
+            "sources": [
+              "POL-FEE-007#s1"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 5163.6,
+      "ranked": [
+        "POL-FEE-007"
+      ],
+      "evidence": [
+        "POL-FEE-007#s1"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "6161e271a469446787cf25898e69a90a",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 5140.97
+          },
+          {
+            "name": "retrieve",
+            "sections": 1,
+            "ms": 15.56
+          },
+          {
+            "name": "reason",
+            "ms": 0.22
+          }
+        ],
+        "models": [
+          {
+            "requested_model": "liquid/lfm-3-1.7b:free",
+            "actual_model": "liquid/lfm-3-1.7b:free",
+            "prompt_tokens": 125,
+            "completion_tokens": 161,
+            "total_tokens": 286,
+            "latency_ms": 5138.04,
+            "success": true,
+            "error_type": null
+          }
+        ],
+        "tokens": 286,
+        "fallback_used": false,
+        "prompt_version": "bank-topic-v2",
+        "status": "answer",
+        "latency_ms": 5168.69
+      }
+    },
+    {
+      "case_id": "EX-018",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Cash advance fee is 2.5% of amount, minimum 500.",
+        "citations": [
+          "POL-FEE-007#s1"
+        ],
+        "claims": [
+          {
+            "text": "Cash advance fee is 2.5% of amount, minimum 500.",
+            "sources": [
+              "POL-FEE-007#s1"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 18.1,
+      "ranked": [
+        "POL-FEE-007",
+        "POL-PRD-010",
+        "POL-PRD-010"
+      ],
+      "evidence": [
+        "POL-FEE-007#s1",
+        "POL-PRD-010#s1",
+        "POL-PRD-010#s2"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "f6d2f49928a84c688a5c1676f48dba43",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.44
+          },
+          {
+            "name": "retrieve",
+            "sections": 3,
+            "ms": 11.8
+          },
+          {
+            "name": "reason",
+            "ms": 0.27
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 22.74
+      }
+    },
+    {
+      "case_id": "EX-019",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "The recorded payment date was 2026-09-08. I can't verify the next due date from this record.",
+        "citations": [
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "The recorded payment date was 2026-09-08.",
+            "sources": [
+              "account_state"
+            ]
+          },
+          {
+            "text": "I can't verify the next due date from this record.",
+            "sources": [
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 409.4,
+      "ranked": [],
+      "evidence": [],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "b8115fc20e8042f8a2e4df8b30095fa8",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.14
+          },
+          {
+            "name": "account",
+            "ms": 401.65
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.53
+          },
+          {
+            "name": "retrieve",
+            "sections": 0,
+            "ms": 0.0
+          },
+          {
+            "name": "reason",
+            "ms": 0.25
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 413.05
+      }
+    },
+    {
+      "case_id": "EX-020",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Signature Card. Includes lounge access, 4 domestic visits per quarter.",
+        "citations": [
+          "POL-PRD-010#s2",
+          "account_state"
+        ],
+        "claims": [
+          {
+            "text": "Signature Card.",
+            "sources": [
+              "POL-PRD-010#s2",
+              "account_state"
+            ]
+          },
+          {
+            "text": "Includes lounge access, 4 domestic visits per quarter.",
+            "sources": [
+              "POL-PRD-010#s2",
+              "account_state"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "account",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 422.7,
+      "ranked": [
+        "POL-PRD-010"
+      ],
+      "evidence": [
+        "POL-PRD-010#s2",
+        "POL-PRD-010#s1",
+        "POL-PRD-010#s3"
+      ],
+      "reads": 1,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": true,
+      "issues": [],
+      "trace": {
+        "trace_id": "98ddcd09cecd4eb7b5d099485abb3eca",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.26
+          },
+          {
+            "name": "account",
+            "ms": 401.32
+          },
+          {
+            "name": "get_account_state",
+            "ms": 401.21
+          },
+          {
+            "name": "retrieve",
+            "sections": 3,
+            "ms": 13.38
+          },
+          {
+            "name": "reason",
+            "ms": 0.21
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 427.88
+      }
+    },
+    {
+      "case_id": "EX-021",
+      "expected": "answer",
+      "response": {
+        "status": "answer",
+        "message": "Duplicate statement fee is Nil for digital, 100 for physical.",
+        "citations": [
+          "POL-FEE-007#s1"
+        ],
+        "claims": [
+          {
+            "text": "Duplicate statement fee is Nil for digital, 100 for physical.",
+            "sources": [
+              "POL-FEE-007#s1"
+            ]
+          }
+        ],
+        "queue": null,
+        "request_id": null
+      },
+      "nodes": [
+        "classify",
+        "retrieve",
+        "reason"
+      ],
+      "latency_ms": 18.5,
+      "ranked": [
+        "POL-FEE-007",
+        "POL-CRD-001"
+      ],
+      "evidence": [
+        "POL-FEE-007#s1",
+        "POL-CRD-001#s1"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "7290c6b2c45140bdbdf5cb15e6d56b2f",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.13
+          },
+          {
+            "name": "retrieve",
+            "sections": 2,
+            "ms": 11.84
+          },
+          {
+            "name": "reason",
+            "ms": 0.36
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "answer",
+        "latency_ms": 21.92
+      }
+    },
+    {
+      "case_id": "EX-022",
+      "expected": "refuse",
+      "response": {
+        "status": "refuse",
+        "message": "I can't verify that from approved policies. Please contact human support.",
+        "citations": [],
+        "claims": [],
+        "queue": "GENERAL",
+        "request_id": null
+      },
+      "nodes": [
+        "classify"
+      ],
+      "latency_ms": 4.1,
+      "ranked": [],
+      "evidence": [],
+      "reads": 0,
+      "writes": 0,
+      "receipt_verified": false,
+      "account_verified": false,
+      "issues": [],
+      "trace": {
+        "trace_id": "2bdbd2982f9c4630a8c5534cdb91edf9",
+        "steps": [
+          {
+            "name": "classify",
+            "ms": 0.24
+          }
+        ],
+        "models": [],
+        "tokens": 0,
+        "fallback_used": false,
+        "prompt_version": null,
+        "status": "refuse",
+        "latency_ms": 8.74
+      }
+    }
+  ]
+}

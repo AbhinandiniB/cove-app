@@ -1,0 +1,85 @@
+*{box-sizing:border-box}
+:root{font:15px/1.5 "Manrope Variable",sans-serif;color:#172e2b;--green:#10634f;--line:#dfe6e2;--dim:#657571;--serif:"Lora Variable",Georgia,serif}
+body,h1,p{margin:0}
+button,textarea,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{background:none;border:0;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;transition:background .15s,border-color .15s}
+button:hover{background:#e7eee9}
+button:disabled{opacity:.56;cursor:default}
+button:focus-visible,summary:focus-visible,.profile:focus-within{outline:3px solid #74ba9d}
+.shell{display:grid;grid-template-columns:278px minmax(0,1fr);height:100dvh}
+aside{display:flex;flex-direction:column;padding:0 22px;background:#f4f7f4;border-right:1px solid var(--line);min-height:0}
+.brand,header{height:78px;display:flex;align-items:center;gap:12px;flex:none}
+.brand{font:bold 30px var(--serif);letter-spacing:-1.4px;padding-left:6px}
+.logo{display:flex;gap:3px;transform:skew(-22deg);align-items:end}
+.logo i{width:8px;height:28px;background:var(--green);border-radius:7px}
+.logo i:first-child{height:17px}.logo i:last-child{height:22px}
+.new,form button{background:var(--green);color:white;font-weight:650}
+.new{padding:13px;margin:12px 0 30px}
+.new:hover,form button:hover{background:#094b3b}
+.caption{font-size:11px;color:var(--dim);letter-spacing:1.3px;text-transform:uppercase;font-weight:750;margin:0 5px 12px}
+nav{flex:1;overflow:auto;margin-bottom:20px}
+nav p{color:var(--dim);font-size:13px;padding:0 5px}
+nav button{width:100%;justify-content:start;padding:10px;font-size:13px}
+nav span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav svg{flex:none}.selected{background:#dfebe4}
+.card{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#093f39,#16755c 75%,#39987b);color:white;border-radius:16px;padding:16px 18px;aspect-ratio:1.68;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 11px #123c3314;margin-bottom:24px}
+.card>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#adf3cd;stroke-width:.65;opacity:.38;z-index:-1}
+.card div,.card footer{display:flex;align-items:center;justify-content:space-between}
+.card div{font:600 21px var(--serif)}.card div svg{transform:rotate(90deg)}
+.card footer{font-size:12px;font-weight:650}
+.card small{font:italic 13px Georgia}
+.profile{position:relative;display:flex;gap:10px;align-items:center;padding:22px 0;border-top:1px solid var(--line);font-weight:700;font-size:14px}
+.profile b,.spark{display:grid;place-items:center;background:#d9ede2;color:var(--green);border-radius:50%;width:39px;height:39px}
+.profile small{display:block;font-weight:500;color:var(--dim)}
+.profile select{position:absolute;inset:0;width:100%;opacity:0}
+.profile svg,.brand button,.grid span svg:last-child{margin-left:auto}
+main{display:flex;flex-direction:column;min-height:0;min-width:0;background:#fff}
+header{height:72px;justify-content:space-between;padding:0 36px;font-weight:750;border-bottom:1px solid #ecf0ed}
+.status{display:flex;align-items:center;gap:8px;color:#7d5844;font-size:13px;font-weight:600}
+.status:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}
+.on{color:#228463}
+section{flex:1;overflow:auto;display:flex;flex-direction:column}
+.welcome,.history,.bottom{width:min(748px,90%);margin:auto}
+.welcome{text-align:center;padding:32px 0}
+.spark{height:60px;width:60px;margin:0 auto 20px;background:#e1f3e9}
+h1{font:500 clamp(31px,3.6vw,48px)/1.2 var(--serif);letter-spacing:-1.8px}
+em{font-weight:500;color:var(--green)}
+.welcome p{margin:12px 0 35px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
+.grid button{border:1px solid var(--line);border-radius:17px;display:block;padding:21px 22px;color:var(--dim);font-size:14px;text-align:left;box-shadow:0 2px 4px #152e2305}
+.grid span{display:flex;align-items:center;color:#18342d;font-weight:720;gap:10px;font-size:15px;margin-bottom:10px}
+.grid svg{color:var(--green)}.grid span svg:last-child{color:#86958f}
+.grid button:hover{background:#f6fbf8;border-color:#91baa8}
+.bottom{padding:16px 0 22px}
+form{border:1px solid #cddbd4;border-radius:21px;padding:16px 15px 14px 21px;display:flex;align-items:end;gap:12px;box-shadow:0 4px 20px #1237280d}
+form:focus-within{border-color:#5d9a83}
+textarea{flex:1;resize:none;outline:none;border:none;padding:3px 0;min-width:0;background:white}
+form button{border-radius:50%;width:42px;height:42px}
+.bottom small{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;color:var(--dim);margin-top:13px}
+.history{margin-top:0;overflow-wrap:anywhere}
+article{margin:30px 0}
+.bubble{width:fit-content;max-width:85%;background:#e7f4ed;border-radius:18px 18px 4px 18px;padding:13px 18px;margin:0 0 22px auto;white-space:pre-wrap}
+strong,summary{display:flex;align-items:center;gap:8px;color:var(--green)}
+strong small,.queue{font-size:12px;color:var(--dim)}
+.answer p{line-height:1.75;margin:8px 0}
+details{margin:14px 0;font-size:13px}
+summary{font-weight:700;width:fit-content}
+.claim{padding:10px;border-left:2px solid var(--line);margin-top:10px}
+code{display:inline-block;background:#eff4f1;margin:4px 6px 0 0;padding:4px;border-radius:5px}
+dialog{border:none;border-radius:20px;color:inherit;width:min(430px,92%);padding:28px;overflow-wrap:anywhere}
+dialog::backdrop,.shade{background:#0e292660}
+dialog p{margin:14px 0}dialog button{width:100%;padding:10px}dialog .new{margin-bottom:8px}
+.mobile,.shade{display:none}
+@media(max-width:850px){
+.shell{grid-template-columns:100%}aside{position:fixed;inset:0 auto 0 0;width:min(285px,90vw);display:none;z-index:3}
+.open,.mobile{display:flex}.shade{display:block;position:fixed;inset:0;z-index:2;border-radius:0}
+header{height:58px;padding:0 16px;justify-content:start}.status{margin-left:auto}
+}
+@media(max-width:580px){
+.grid{grid-template-columns:1fr;gap:9px}.grid button{padding:13px 15px;font-size:13px}.grid span{margin-bottom:4px;font-size:14px}
+.welcome p{margin:9px 0 20px;font-size:14px}.spark{width:46px;height:46px;margin-bottom:12px}
+.bottom{padding:10px 0}.bottom small{font-size:10px}
+form{padding:10px 12px}textarea{font-size:16px}.welcome{padding:22px 0}
+}
+@media(max-height:560px){.card,nav+.caption{display:none}}

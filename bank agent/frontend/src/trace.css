@@ -1,0 +1,13 @@
+.inspect { display:flex; flex-wrap:wrap; gap:8px 22px; margin:14px 0 }
+.inspect details { margin:0; min-width:0 }
+.inspect details[open] { flex-basis:100% }
+.inspect details[open] summary svg:last-child { transform:rotate(180deg) }
+.metrics { margin-top:10px; padding:14px; border:1px solid var(--line); border-radius:12px;
+  background:#f6faf8; color:#233e35; font-variant-numeric:tabular-nums; line-height:1.7; overflow-wrap:anywhere }
+.metrics b { margin-right:5px }
+.metrics .stage, .metrics .attempt { border-top:1px solid var(--line); padding:5px 0; margin-top:4px }
+.metrics .stage { display:flex; justify-content:space-between; gap:12px }
+.metrics .stage > span:last-child { white-space:nowrap }
+.metrics .issue { color:#a13e20; font-weight:700 }
+.trace-note { color:#51675f; font-size:12px; margin-top:5px }
+.trace-note span { font-family:monospace; user-select:all }

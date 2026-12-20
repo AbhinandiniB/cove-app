@@ -1,0 +1,12 @@
+*.zip
+BRIEF_GenAI_LLM_Engineer.docx
+WALKTHROUGH.md
+*.pyc
+__pycache__/
+.venv/
+.env
+.pytest_cache/
+.retrieval_cache/
+.banking/
+node_modules/
+dist/

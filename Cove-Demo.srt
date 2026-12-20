@@ -1,0 +1,239 @@
+1
+00:00:01,141 --> 00:00:05,255
+I built Cove to answer card questions using bank policies
+
+2
+00:00:05,255 --> 00:00:09,370
+and account records. Let’s start with Priya. She’s been charged
+
+3
+00:00:09,370 --> 00:00:13,484
+an annual fee and thinks it should have been waived.
+
+4
+00:00:13,484 --> 00:00:17,188
+How can she check whether the charge makes sense?
+
+5
+00:00:19,469 --> 00:00:25,920
+Priya’s Signature card has a waiver threshold of 400,000. She’s
+
+6
+00:00:25,920 --> 00:00:32,371
+spent 162,000 this card year, leaving a gap of 238,000.
+
+7
+00:00:34,652 --> 00:00:39,549
+Under sources, you can see where each figure came from.
+
+8
+00:00:39,549 --> 00:00:44,447
+The account tool supplied her spending. The fee policy supplied
+
+9
+00:00:44,447 --> 00:00:49,344
+the threshold. Cove checks the calculation against both before displaying
+
+10
+00:00:49,344 --> 00:00:49,834
+it.
+
+11
+00:00:52,115 --> 00:00:56,960
+The trace shows how long each step took. Notice the
+
+12
+00:00:56,960 --> 00:01:01,806
+zero tokens. Local rules recognized this question, so Cove didn’t
+
+13
+00:01:01,806 --> 00:01:04,228
+need a hosted model call.
+
+14
+00:01:06,509 --> 00:01:12,083
+React sends the question to FastAPI. LangGraph coordinates the account
+
+15
+00:01:12,083 --> 00:01:15,427
+lookup, policy retrieval and response checks.
+
+16
+00:01:17,708 --> 00:01:23,661
+I combined BM25 keyword search with MiniLM embeddings. Keywords help
+
+17
+00:01:23,661 --> 00:01:29,614
+match exact product terms. Embeddings help find related passages when
+
+18
+00:01:29,614 --> 00:01:31,995
+customers use different wording.
+
+19
+00:01:34,276 --> 00:01:39,071
+With twelve policy files, I can compare every eligible section
+
+20
+00:01:39,071 --> 00:01:43,867
+in memory using NumPy. That saves a database setup step.
+
+21
+00:01:43,867 --> 00:01:48,662
+As the corpus grows, each search gets more expensive, so
+
+22
+00:01:48,662 --> 00:01:52,498
+I’d benchmark latency before adding a vector index.
+
+23
+00:01:54,779 --> 00:02:00,316
+OpenRouter helps classify unfamiliar questions. Local rules build answers from
+
+24
+00:02:00,316 --> 00:02:05,853
+verified evidence. That makes calculations easy to audit, but the
+
+25
+00:02:05,853 --> 00:02:08,621
+rules can miss a paraphrase.
+
+26
+00:02:10,902 --> 00:02:15,817
+Rajesh doesn’t recognize a transaction. He can ask for guidance
+
+27
+00:02:15,817 --> 00:02:20,732
+or authorize a service request. I’ll create one in the
+
+28
+00:02:20,732 --> 00:02:21,715
+demo database.
+
+29
+00:02:23,996 --> 00:02:29,156
+Here’s the confirmed receipt. It shows the request ID, the
+
+30
+00:02:29,156 --> 00:02:34,316
+disputes queue and a two-working-day service target. Provisional credit has
+
+31
+00:02:34,316 --> 00:02:35,864
+a separate timeline.
+
+32
+00:02:38,145 --> 00:02:42,961
+I don’t automatically retry writes. If the ticket was created
+
+33
+00:02:42,961 --> 00:02:47,778
+but its confirmation got lost, retrying could create a duplicate.
+
+34
+00:02:50,059 --> 00:02:54,817
+The policies don’t say whether Diya can add travel insurance.
+
+35
+00:02:54,817 --> 00:02:59,576
+Cove explains that it can’t verify coverage and suggests human
+
+36
+00:02:59,576 --> 00:03:02,907
+support. That referral doesn’t create a ticket.
+
+37
+00:03:05,188 --> 00:03:09,989
+Now compare these two recorded timeout tests. In the first,
+
+38
+00:03:09,989 --> 00:03:14,791
+both account reads fail. Cove asks the customer to try
+
+39
+00:03:14,791 --> 00:03:19,592
+again later. In the second, the retry succeeds. The trace
+
+40
+00:03:19,592 --> 00:03:24,394
+still shows the first failure, even though the customer got
+
+41
+00:03:24,394 --> 00:03:25,354
+an answer.
+
+42
+00:03:27,635 --> 00:03:33,004
+I added twenty-two cases to the twelve supplied. Offline, Cove
+
+43
+00:03:33,004 --> 00:03:38,374
+passed thirty-three out of thirty-four, including all eight expected refusals.
+
+44
+00:03:38,374 --> 00:03:42,132
+The saved live run passed all thirty-four.
+
+45
+00:03:44,413 --> 00:03:48,984
+One question made the difference. “What surcharge applies when I
+
+46
+00:03:48,984 --> 00:03:53,555
+pay in a different currency?” Local rules missed that wording
+
+47
+00:03:53,555 --> 00:03:58,126
+and Cove refused. Hosted classification recognized the intent. Cove then
+
+48
+00:03:58,126 --> 00:04:02,696
+found the foreign currency markup of three and a half
+
+49
+00:04:02,696 --> 00:04:04,525
+percent in the policy.
+
+50
+00:04:06,806 --> 00:04:12,529
+That request used 125 input tokens and 161 output tokens.
+
+51
+00:04:12,529 --> 00:04:18,253
+Classification took most of the five seconds. Was that delay
+
+52
+00:04:18,253 --> 00:04:23,977
+worthwhile? Here it turned a refusal into a useful answer.
+
+53
+00:04:26,258 --> 00:04:30,612
+I wouldn’t generalize that perfect score to unseen questions. Watch
+
+54
+00:04:30,612 --> 00:04:34,965
+what happens when I ask for two things. In my
+
+55
+00:04:34,965 --> 00:04:39,319
+offline check, Cove cited the correct cash advance fee but
+
+56
+00:04:39,319 --> 00:04:41,060
+skipped the credit limit.
+
+57
+00:04:43,342 --> 00:04:47,905
+With another day, I’d test whether every part gets answered
+
+58
+00:04:47,905 --> 00:04:52,469
+or explicitly deferred. Before using real accounts, I’d also replace
+
+59
+00:04:52,469 --> 00:04:57,033
+the demo customer picker with authenticated access and enforce tenant
+
+60
+00:04:57,033 --> 00:04:58,859
+isolation on every lookup.
