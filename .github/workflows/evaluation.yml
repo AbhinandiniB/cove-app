@@ -16,5 +16,38 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
-      - run: python check_retrieval.py --download
+      - name: Cache MiniLM model
+        uses: actions/cache@v4
+        with:
+          path: bank agent/backend/.retrieval_cache
+          key: minilm-l6-v2-${{ runner.os }}-${{ hashFiles('bank agent/backend/requirements.txt', 'bank agent/backend/app/retrieval/hybrid.py') }}
+      - name: Prepare MiniLM (prefer local files)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import time
+          from fastembed import TextEmbedding
+          from app.retrieval.hybrid import CACHE, MODEL
+
+          options = dict(model_name=MODEL, cache_dir=str(CACHE), threads=2)
+          if CACHE.exists():
+              try:
+                  TextEmbedding(**options, local_files_only=True)
+                  print("Using cached MiniLM")
+                  raise SystemExit(0)
+              except ValueError:
+                  print("Cached model unavailable, downloading MiniLM")
+
+          for delay in (90, 300, None):
+              try:
+                  TextEmbedding(**options)
+                  break
+              except ValueError as exc:
+                  if delay is None or "Could not load model" not in str(exc):
+                      raise
+                  print(f"MiniLM download failed. Retrying in {delay}s.", flush=True)
+                  time.sleep(delay)
+          PY
+      - run: python check_retrieval.py
       - run: python evaluate.py --min-pass 95
